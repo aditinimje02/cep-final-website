@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Plates | Donate</title>
+<style>
+body { margin:0; font-family:'Poppins', Arial, sans-serif; background:#f9fff9; color:#333; }
+header { display:flex; justify-content:space-between; align-items:center; padding:18px 60px; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.logo { font-size:1.9rem; font-weight:bold; color:#3cb371; display:flex; align-items:center;}
+.logo span { font-size:2rem; margin-right:8px;}
+nav a { text-decoration:none; color:#333; margin:0 15px; font-weight:500; transition:0.3s;}
+nav a:hover { color:#3cb371; border-bottom:2px solid #3cb371; padding-bottom:4px;}
+.container { max-width:600px; margin:auto; padding:50px 20px; }
+h1, h2 { color:#2e8b57; text-align:center; margin-bottom:20px; }
+form { background:#f0fff0; padding:30px; border-radius:15px; box-shadow:0 6px 15px rgba(0,0,0,0.05); margin-bottom:50px; }
+label { display:block; margin-bottom:5px; font-weight:500; color:#3cb371; }
+input, select, textarea { width:100%; padding:12px; margin-bottom:20px; border-radius:8px; border:1px solid #c0e0c0; font-size:15px; }
+button { background:#3cb371; color:white; padding:12px 25px; border:none; border-radius:8px; cursor:pointer; font-size:16px; }
+button:hover { background:#2e8b57; }
+.donation-list { max-width:700px; margin:auto; }
+.donation-item { background:#f0fff0; padding:15px; border-radius:12px; margin-bottom:15px; box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.donation-item p { margin:5px 0; }
+footer { background:#3cb371; color:white; text-align:center; padding:20px 0; font-size:15px; margin-top:50px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>🍽️</span>Happy Plates</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="donate.html">Donate</a>
+    <a href="game.html">Quiz</a>
+    <a href="growth.html">Growth Tips</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button onclick="location.href='login.html'">Login</button>
+</header>
+
+<div class="container">
+  <h1>Donate Old Toys, Storybooks & Clothes</h1>
+  <form id="donateForm" onsubmit="addDonation(event)">
+    <label for="donorName">Your Name</label>
+    <input type="text" id="donorName" placeholder="Your Name" required>
+
+    <label for="donorEmail">Email</label>
+    <input type="email" id="donorEmail" placeholder="Your Email" required>
+
+    <label for="donorPhone">Phone Number</label>
+    <input type="tel" id="donorPhone" placeholder="Your Phone" required>
+
+    <label for="itemType">Item Type</label>
+    <select id="itemType" required>
+      <option value="">Select Item Type</option>
+      <option value="Toy">Toy</option>
+      <option value="Storybook">Storybook</option>
+      <option value="Clothes">Clothes</option>
+    </select>
+
+    <label for="itemDesc">Description</label>
+    <textarea id="itemDesc" placeholder="Describe your item" required></textarea>
+
+    <button type="submit">Donate Item</button>
+  </form>
+
+  <h2>Available Donated Items</h2>
+  <div class="donation-list" id="donationList"></div>
+</div>
+
+<script>
+function addDonation(event) {
+  event.preventDefault();
+
+  const name = document.getElementById('donorName').value.trim();
+  const email = document.getElementById('donorEmail').value.trim();
+  const phone = document.getElementById('donorPhone').value.trim();
+  const type = document.getElementById('itemType').value;
+  const desc = document.getElementById('itemDesc').value.trim();
+
+  if(!name || !email || !phone || !type || !desc) return;
+
+  const donations = JSON.parse(localStorage.getItem('donations') || '[]');
+  donations.push({name,email,phone,type,desc});
+  localStorage.setItem('donations', JSON.stringify(donations));
+
+  document.getElementById('donateForm').reset();
+  displayDonations();
+}
+
+function displayDonations() {
+  const donationList = document.getElementById('donationList');
+  const donations = JSON.parse(localStorage.getItem('donations') || '[]');
+  donationList.innerHTML = '';
+
+  donations.forEach((item,index) => {
+    const div = document.createElement('div');
+    div.classList.add('donation-item');
+    div.innerHTML = `
+      <p><strong>${item.type}</strong> donated by ${item.name}</p>
+      <p>Description: ${item.desc}</p>
+      <p>Email: <a href="mailto:${item.email}">${item.email}</a></p>
+      <p>Phone: <a href="tel:${item.phone}">${item.phone}</a></p>
+    `;
+    donationList.appendChild(div);
+  });
+}
+
+// Display items on page load
+displayDonations();
+</script>
+
+<footer>
+  © 2025 Happy Plates | Eat Smart. Grow Happy.
+</footer>
+
+</body>
+</html>

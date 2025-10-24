@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Plates | Contact</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #f9fff9;
+  color: #333;
+}
+
+/* Navbar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.9rem;
+  font-weight: bold;
+  color: #3cb371;
+  display: flex;
+  align-items: center;
+}
+
+.logo span {
+  font-size: 2rem;
+  margin-right: 8px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  margin: 0 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #3cb371;
+  border-bottom: 2px solid #3cb371;
+  padding-bottom: 4px;
+}
+
+/* Container */
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+/* Form */
+h1 {
+  color: #2e8b57;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+form {
+  background-color: #f0fff0;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #3cb371;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #c0e0c0;
+  font-size: 15px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  background-color: #3cb371;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #2e8b57;
+}
+
+/* Footer */
+footer {
+  background-color: #3cb371;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 15px;
+  margin-top: 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>🍽️</span>Happy Plates</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="diet.html">Diet Plan</a>
+    <a href="game.html">Quiz</a>
+    <a href="growth.html">Growth Tips</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Contact Us</h1>
+  <p style="text-align:center;">Have questions or feedback? Fill out the form below and we'll get back to you!</p>
+
+  <form id="contactForm" onsubmit="submitForm(event)">
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Your Name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="Your Email" required>
+
+    <label for="message">Message</label>
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+
+  <p id="responseMessage" style="text-align:center; margin-top:20px; color:#3cb371; font-weight:500;"></p>
+</div>
+
+<script>
+function submitForm(event) {
+  event.preventDefault();
+  // Simple form validation & success message
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if(name && email && message){
+    document.getElementById('responseMessage').innerText = `Thank you, ${name}! Your message has been received.`;
+    document.getElementById('contactForm').reset();
+  } else {
+    document.getElementById('responseMessage').innerText = `Please fill out all fields.`;
+  }
+}
+</script>
+<section class="contact-form">
+  <h2>Contact Us</h2>
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdBywfrF2aco0SzD_p-9GhatLB3kcvYsQNSnro19H6eWqXruQ/viewform?embedded=true" width="640" height="777" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+</section>
+
+
+<footer>
+  © 2025 Happy Plates | Eat Smart. Grow Happy.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Plates | Diet Plan</title>
+<style>
+body{margin:0;font-family:'Poppins',Arial,sans-serif;background-color:#f9fff9;color:#333;}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 60px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.logo{font-size:1.9rem;font-weight:bold;color:#3cb371;display:flex;align-items:center;}
+.logo span{font-size:2rem;margin-right:8px;}
+nav a{text-decoration:none;color:#333;margin:0 15px;font-weight:500;transition:0.3s;}
+nav a:hover{color:#3cb371;border-bottom:2px solid #3cb371;padding-bottom:4px;}
+.container{max-width:800px;margin:auto;padding:50px 20px;}
+h1,h2{text-align:center;color:#2e8b57;}
+table { width:100%; border-collapse:collapse; margin-top:20px;}
+th,td { padding:12px; border:1px solid #c0e0c0; text-align:left; }
+th { background-color:#3cb371; color:white; }
+p.tip { margin-top:20px; font-weight:bold; color:#2e8b57; text-align:center; }
+footer{background:#3cb371;color:white;text-align:center;padding:20px 0;font-size:15px;margin-top:50px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>🍽️</span>Happy Plates</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="diet.html">Diet Plan</a>
+    <a href="game.html">Quiz</a>
+    <a href="growth.html">Growth Tips</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Diet Plan & Healthy Tips</h1>
+  <div id="dietContent"></div>
+</div>
+
+<script>
+// Get age from login page
+const age = parseFloat(localStorage.getItem('childAge'));
+const container = document.getElementById("dietContent");
+
+// Age validation
+if(age < 0.5 || age > 7){
+  container.innerHTML = "<p>Sorry, no diet plan available for this age.</p>";
+} else {
+
+  // Exact age diet plans
+  const dietPlans = {
+    "0.5": {title:"6 Months", meals:[
+        {meal:"Breakfast", foods:"Breast milk or formula, mashed banana or apple puree"},
+        {meal:"Snack", foods:"Soft fruit puree (pear, peach)"},
+        {meal:"Lunch", foods:"Pureed vegetables (carrot, pumpkin), mashed lentils"},
+        {meal:"Snack", foods:"Breast milk or formula"},
+        {meal:"Dinner", foods:"Breast milk or formula, vegetable puree"}
+      ], tip:"Avoid added sugar, salt, and processed foods. Introduce one new food at a time."
+    },
+    "1": {title:"1 Year", meals:[
+        {meal:"Breakfast", foods:"Whole milk, oatmeal, soft fruit"},
+        {meal:"Snack", foods:"Yogurt or small fruit slices"},
+        {meal:"Lunch", foods:"Soft cooked vegetables, rice or grains, soft meat or lentils"},
+        {meal:"Snack", foods:"Cheese cubes or whole fruit"},
+        {meal:"Dinner", foods:"Whole grain pasta, vegetables, eggs or chicken"}
+      ], tip:"Encourage self-feeding and introduce different colors on the plate."
+    },
+    "2": {title:"2 Years", meals:[
+        {meal:"Breakfast", foods:"Porridge with milk, chopped fruits"},
+        {meal:"Snack", foods:"Yogurt, soft fruit"},
+        {meal:"Lunch", foods:"Rice, lentils, soft vegetables, small portion chicken"},
+        {meal:"Snack", foods:"Cheese or fruit slices"},
+        {meal:"Dinner", foods:"Vegetable soup, rice or roti, egg or tofu"}
+      ], tip:"Offer small portions and encourage trying new foods."
+    },
+    "3": {title:"3 Years", meals:[
+        {meal:"Breakfast", foods:"Whole grain cereal, milk, fruit"},
+        {meal:"Snack", foods:"Vegetable sticks with hummus, or yogurt"},
+        {meal:"Lunch", foods:"Grilled chicken/fish, rice or roti, mixed vegetables"},
+        {meal:"Snack", foods:"Fruit smoothie or nuts (if no allergy)"},
+        {meal:"Dinner", foods:"Vegetable soup, grains, lean protein"}
+      ], tip:"Encourage variety, balanced meals, and limit sugary snacks."
+    },
+    "4": {title:"4 Years", meals:[
+        {meal:"Breakfast", foods:"Oatmeal with milk, banana slices"},
+        {meal:"Snack", foods:"Yogurt or apple slices"},
+        {meal:"Lunch", foods:"Rice, grilled chicken, steamed vegetables"},
+        {meal:"Snack", foods:"Carrot sticks or fruit smoothie"},
+        {meal:"Dinner", foods:"Whole grain pasta with vegetables and egg"}
+      ], tip:"Include protein and fiber; avoid junk food and sugary drinks."
+    },
+    "5": {title:"5 Years", meals:[
+        {meal:"Breakfast", foods:"Whole grain toast with egg, milk, fruit"},
+        {meal:"Snack", foods:"Cheese cubes or berries"},
+        {meal:"Lunch", foods:"Grilled fish, rice or roti, cooked vegetables"},
+        {meal:"Snack", foods:"Smoothie or nuts (if safe)"},
+        {meal:"Dinner", foods:"Vegetable soup, grains, lean protein"}
+      ], tip:"Balance meals with proteins, grains, and vegetables."
+    },
+    "6": {title:"6 Years", meals:[
+        {meal:"Breakfast", foods:"Cereal with milk, fresh fruit"},
+        {meal:"Snack", foods:"Yogurt or vegetable sticks"},
+        {meal:"Lunch", foods:"Chicken/fish, rice or roti, vegetables"},
+        {meal:"Snack", foods:"Fruit smoothie or nuts"},
+        {meal:"Dinner", foods:"Whole grain pasta or grains with vegetables and protein"}
+      ], tip:"Encourage healthy habits and variety in meals."
+    },
+    "7": {title:"7 Years", meals:[
+        {meal:"Breakfast", foods:"Egg sandwich, milk, fruit"},
+        {meal:"Snack", foods:"Yogurt or fresh fruit"},
+        {meal:"Lunch", foods:"Grilled chicken/fish, rice, vegetables"},
+        {meal:"Snack", foods:"Vegetable sticks or smoothie"},
+        {meal:"Dinner", foods:"Vegetable soup, grains, lean protein"}
+      ], tip:"Promote balanced nutrition, fruits, vegetables, and proteins."
+    }
+  };
+
+  // Use exact age for lookup
+  let ageKey = age < 1 ? "0.5" : Math.round(age).toString();
+
+  // Display diet plan
+  if(dietPlans[ageKey]){
+    let plan = dietPlans[ageKey];
+    let table = `<h2>Diet Plan for ${plan.title}</h2><table><tr><th>Meal</th><th>Food Options</th></tr>`;
+    plan.meals.forEach(m => {
+      table += `<tr><td>${m.meal}</td><td>${m.foods}</td></tr>`;
+    });
+    table += `</table><p class="tip">${plan.tip}</p>`;
+    container.innerHTML = table;
+  } else {
+    container.innerHTML = "<p>Sorry, no diet plan available for this age.</p>";
+  }
+}
+</script>
+
+<footer>
+© 2025 Happy Plates | Eat Smart. Grow Happy.
+</footer>
+
+</body>
+</html>
