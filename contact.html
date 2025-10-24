@@ -113,8 +113,8 @@ footer {
   color: white;
   text-align: center;
   padding: 20px 0;
-  font-size: 15px;
   margin-top: 50px;
+  font-size: 15px;
 }
 
 /* Responsive */
@@ -162,7 +162,6 @@ footer {
 <script>
 function submitForm(event) {
   event.preventDefault();
-  // Simple form validation & success message
   const name = document.getElementById('name').value.trim();
   const email = document.getElementById('email').value.trim();
   const message = document.getElementById('message').value.trim();
@@ -170,16 +169,16 @@ function submitForm(event) {
   if(name && email && message){
     document.getElementById('responseMessage').innerText = `Thank you, ${name}! Your message has been received.`;
     document.getElementById('contactForm').reset();
+
+    // Optional: Save message in localStorage (so admin can see later)
+    const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+    messages.push({name, email, message, date: new Date().toLocaleString()});
+    localStorage.setItem('messages', JSON.stringify(messages));
   } else {
     document.getElementById('responseMessage').innerText = `Please fill out all fields.`;
   }
 }
 </script>
-<section class="contact-form">
-  <h2>Contact Us</h2>
-  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdBywfrF2aco0SzD_p-9GhatLB3kcvYsQNSnro19H6eWqXruQ/viewform?embedded=true" width="640" height="777" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-</section>
-
 
 <footer>
   © 2025 Happy Plates | Eat Smart. Grow Happy.
